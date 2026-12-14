@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karadeniz Gezi Rehberi</title>
+    <!-- Bootstrap 5 CSS CDN Bağlantısı -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Genel Sayfa Stilleri */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+
+        /* Üst Karşılama Alanı (Hero Section) */
+        .hero-section {
+            background: linear-gradient(rgba(15, 61, 46, 0.65), rgba(15, 61, 46, 0.75)), 
+                        url('https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Kart Efektleri */
+        .gezi-karti {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .gezi-karti:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .gezi-karti img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* Bölüm Başlıkları Alt Çizgisi */
+        .bolum-baslik {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .bolum-baslik::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: #198754;
+            bottom: 0;
+            left: 20%;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🌲 Karadeniz Rehberi</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#anasayfa">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bolgeler">Gezilecek Yerler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hakkinda">Bölge Hakkında</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Karşılama Alanı (Hero) -->
+    <header id="anasayfa" class="hero-section">
+        <div class="container px-4">
+            <h1 class="display-4 fw-bold mb-3">Karadeniz'in Eşsiz Doğasını Keşfet</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 650px;">
+                Bulutların üzerindeki yaylaları, tarihi manastırları ve hırçın dalgalarıyla yeşilin her tonunu barındıran eşsiz bir yolculuğa hazır olun.
+            </p>
+            <a href="#bolgeler" class="btn btn-light btn-lg text-success fw-semibold px-4 rounded-pill shadow">
+                Rotaları İncele
+            </a>
+        </div>
+    </header>
+
+    <!-- Gezilecek Bölgeler Bölümü (Bootstrap Grid ve Cards) -->
+    <section id="bolgeler" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold bolum-baslik">Popüler Gezilecek Yerler</h2>
+                <p class="text-muted mt-2">Karadeniz turunda mutlaka görmeniz gereken 6 harika nokta</p>
+            </div>
+
+            <!-- 3 Sütunlu Responsive Grid Yapısı -->
+            <div class="row g-4">
+                
+                <!-- 1. Kart: Uzungöl -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQElSX6G9WlvIAFSAmNjBFzsnUkD_m7NeehXcaPvINI0Q&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Uzungol'" 
+                             class="card-img-top" alt="Uzungöl">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Trabzon</span>
+                            <h5 class="card-title fw-bold">Uzungöl</h5>
+                            <p class="card-text text-muted small">
+                                Sık ormanlarla çevrili yamaçların ortasında yer alan Uzungöl, sisli manzarası ve doğa yürüyüşü parkurlarıyla ünlüdür.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Kart: Ayder Yaylası -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuvyoQJAqYGSflySZEXG7QgG_zFDQh8VbmRwwNBJTI3Q&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Ayder+Yaylasi'" 
+                             class="card-img-top" alt="Ayder Yaylası">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Rize</span>
+                            <h5 class="card-title fw-bold">Ayder Yaylası</h5>
+                            <p class="card-text text-muted small">
+                                Kaçkar Dağları'nın eteklerinde bulunan Ayder, temiz havası, kaplıcaları ve ahşap yayla evleriyle huzur verir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Kart: Sümela Manastırı -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi0RFeNBZVmXCI4E_jCzdDSUSlv4lL-X1i384-ZCSANQ&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Sumela+Manastiri'" 
+                             class="card-img-top" alt="Sümela Manastırı">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Trabzon</span>
+                            <h5 class="card-title fw-bold">Sümela Manastırı</h5>
+                            <p class="card-text text-muted small">
+                                Maçka ilçesinde sarp bir kayalığa inşa edilmiş olan bu tarihi yapı, mimarisi ve eşsiz vadi manzarasıyla büyüler.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Kart: Amasra -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBbuUlhOmhRbNB4QbMQGW34jLkxg_HW1xNH5xLfXN_Dw&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Amasra'" 
+                             class="card-img-top" alt="Amasra">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Bartın</span>
+                            <h5 class="card-title fw-bold">Amasra</h5>
+                            <p class="card-text text-muted small">
+                                Batı Karadeniz'in incisi olan Amasra, tarihi kalesi, iki adet koyu ve meşhur balık restoranlarıyla keyifli bir sahil kasabasıdır.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Kart: Bandırma Vapuru ve Atatürk Parkı -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw6hidsYr3fcYDbSB4A0tVkNHXaRgXeGFvlXj5SZSAkQ&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Samsun'" 
+                             class="card-img-top" alt="Samsun Bandırma Vapuru">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Samsun</span>
+                            <h5 class="card-title fw-bold">Bandırma Vapuru Müzesi</h5>
+                            <p class="card-text text-muted small">
+                                Milli Mücadele'nin başlangıç noktası olan Samsun'da yer alan müze, tarihimiz açısından büyük bir öneme sahiptir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Kart: Borçka Karagöl -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 gezi-karti shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNyLmKIymEJnc-rGDU6XTo8bJQpDmeAgekyWDyBmJ5PQ&s=10" 
+                             onerror="this.src='https://placehold.co/600x400/198754/ffffff?text=Borcka+Karagol'" 
+                             class="card-img-top" alt="Borçka Karagöl">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Artvin</span>
+                            <h5 class="card-title fw-bold">Borçka Karagöl</h5>
+                            <p class="card-text text-muted small">
+                                Heyelan sonucu oluşmuş bu doğa harikası göl, özellikle sonbahar aylarında ağaçların suya yansıyan renkleriyle kartpostal gibidir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kısa Bilgi / Bölge Hakkında Bölümü -->
+    <section id="hakkinda" class="py-5 bg-white border-top">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-md-6">
+                    <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x350/198754/ffffff?text=Karadeniz+Dogasi'"
+                         class="img-fluid rounded-4 shadow" alt="Karadeniz Doğası">
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3 class="fw-bold text-success mb-3">Neden Karadeniz'i Gezmelisiniz?</h3>
+                    <p class="text-muted">
+                        Karadeniz Bölgesi, Türkiye'nin en yağışlı ve en yeşil bölgesidir. Zengin bitki örtüsü, serin yaylaları, 
+                        kendine has mutfağı (mıhlama, pide, hamsi) ve misafirperver insanlarıyla unutulmaz bir tatil deneyimi sunar.
+                    </p>
+                    <ul class="list-group list-group-flush mt-3">
+                        <li class="list-group-item px-0 bg-transparent">✔️ Eşsiz yayla turizmi ve temiz hava</li>
+                        <li class="list-group-item px-0 bg-transparent">✔️ Binlerce yıllık tarihi yapılar ve manastırlar</li>
+                        <li class="list-group-item px-0 bg-transparent">✔️ Zengin yöresel lezzetler ve çay bahçeleri</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Karadeniz Gezi Rehberi</p>
+            <small class="text-secondary">12. Sınıf Web Tasarımı ve Programlama Dersi Projesi &copy; 2026</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (Sadece mobil menü açılışı için) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
